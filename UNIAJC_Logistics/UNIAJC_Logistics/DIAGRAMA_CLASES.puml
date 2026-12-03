@@ -1,0 +1,51 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Pedido
+interface EstadoPedido
+class Pendiente
+class Pagado
+class EnPreparacion
+class Enviado
+class Entregado
+class Cancelado
+interface EstrategiaEnvio
+class EnvioEstandar
+class EnvioExpress
+class EnvioInternacional
+class RetiroPunto
+abstract class Validador
+class ValidadorStock
+class ValidadorFraude
+class ValidadorCobertura
+interface Suscriptor
+class ClienteNotificador
+class BodegaListener
+class AuditoriaLogger
+interface Comando
+class AplicarDescuentoCommand
+class CambiarDireccionCommand
+
+Pedido --> EstadoPedido
+EstadoPedido <|.. Pendiente
+EstadoPedido <|.. Pagado
+EstadoPedido <|.. EnPreparacion
+EstadoPedido <|.. Enviado
+EstadoPedido <|.. Entregado
+EstadoPedido <|.. Cancelado
+Pedido --> EstrategiaEnvio
+EstrategiaEnvio <|.. EnvioEstandar
+EstrategiaEnvio <|.. EnvioExpress
+EstrategiaEnvio <|.. EnvioInternacional
+EstrategiaEnvio <|.. RetiroPunto
+Pedido o--> Suscriptor
+Suscriptor <|.. ClienteNotificador
+Suscriptor <|.. BodegaListener
+Suscriptor <|.. AuditoriaLogger
+Validador <|-- ValidadorStock
+Validador <|-- ValidadorFraude
+Validador <|-- ValidadorCobertura
+Validador --> Validador : siguiente
+Comando <|.. AplicarDescuentoCommand
+Comando <|.. CambiarDireccionCommand
+Comando --> Pedido
+@enduml

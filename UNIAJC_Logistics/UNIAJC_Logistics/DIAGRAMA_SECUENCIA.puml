@@ -1,0 +1,24 @@
+@startuml
+actor Cliente
+participant Main
+participant ValidadorStock
+participant ValidadorFraude
+participant ValidadorCobertura
+participant Pedido
+participant "Estado Pendiente" as Estado
+participant "Observer (suscriptores)" as Obs
+Cliente -> Main: crear pedido
+Main -> ValidadorStock: validar(pedido)
+ValidadorStock -> ValidadorFraude: validar(pedido)
+ValidadorFraude -> ValidadorCobertura: validar(pedido)
+ValidadorCobertura --> Main: validación aprobada
+Main -> Pedido: cambiarEstrategia(Express)
+Main -> Pedido: pagar()
+Pedido -> Estado: pagar(pedido)
+Estado -> Pedido: cambiarEstado(Pagado)
+Pedido -> Obs: notificar evento
+Obs --> Pedido: cliente, bodega y auditoría actualizados
+Main -> Pedido: preparar()
+Main -> Pedido: enviar()
+Main -> Pedido: entregar()
+@enduml
